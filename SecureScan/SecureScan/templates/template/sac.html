@@ -1,0 +1,56 @@
+
+{% extends "base.html" %}
+{% block title %}New Scan · SecureScan{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <span class="eyebrow">ASSESSMENT</span>
+    <h2>Start a new website scan</h2>
+    <p>Enter a public website URL to perform a limited security assessment.</p>
+</section>
+
+<section class="panel form-panel">
+    <h3>Target configuration</h3>
+    <p class="muted">Only scan websites you own or have explicit permission to assess.</p>
+
+    <form method="POST" action="{{ url_for('scan') }}" id="scanForm">
+        <label for="target_url">Website URL</label>
+        <input
+            type="text"
+            id="target_url"
+            name="target_url"
+            placeholder="https://example.com"
+            required
+        >
+
+        <label class="check-row">
+            <input type="checkbox" name="authorized" value="yes" required>
+            <span>I confirm that I own this website or have permission to assess it.</span>
+        </label>
+
+        <button type="submit" class="btn" id="scanButton">Start assessment →</button>
+    </form>
+</section>
+
+<section class="panel">
+    <h3>Offline Demo Mode</h3>
+    <p class="muted">
+        Explore the dashboard and report features using synthetic training data.
+        Demo mode does not contact any external website.
+    </p>
+
+    <form method="POST" action="{{ url_for('demo_scan') }}">
+        <button type="submit" class="btn btn-secondary">Run offline demo</button>
+    </form>
+</section>
+
+<section class="notice">
+    <strong>Assessment limitations</strong>
+    <ul>
+        <li>Only the returned HTML page is reviewed; the website is not crawled.</li>
+        <li>SQL error and XSS checks are passive only.</li>
+        <li>No attack payloads are sent or executed.</li>
+        <li>Results are observations, not proof of exploitability.</li>
+    </ul>
+</section>
+{% endblock %}
