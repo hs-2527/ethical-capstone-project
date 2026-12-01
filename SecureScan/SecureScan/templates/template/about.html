@@ -1,0 +1,63 @@
+
+{% extends "base.html" %}
+{% block title %}About · SecureScan{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <span class="eyebrow">ABOUT THE PROJECT</span>
+    <h2>About SecureScan</h2>
+    <p>Automated Website Vulnerability Assessment &amp; Security Scanner</p>
+</section>
+
+<section class="panel">
+    <h3>Project Overview</h3>
+    <p>
+        SecureScan is an educational web-based security assessment tool
+        developed to review selected security characteristics of public
+        websites. It provides a simple dashboard to perform assessments,
+        view observations, maintain scan history and generate PDF reports.
+    </p>
+</section>
+
+<section class="panel">
+    <h3>Project Objectives</h3>
+    <ul class="limits">
+        <li>Review selected HTTP security headers.</li>
+        <li>Perform passive database error phrase assessment.</li>
+        <li>Provide a basic passive XSS assessment note.</li>
+        <li>Store assessment records using SQLite.</li>
+        <li>Generate downloadable PDF assessment reports.</li>
+        <li>Provide offline demo data for academic demonstrations.</li>
+    </ul>
+</section>
+
+<section class="panel">
+    <h3>Technology Stack</h3>
+    <div class="tech-grid">
+        <div class="tech-item"><b>Python</b><span>Core programming language</span></div>
+        <div class="tech-item"><b>Flask</b><span>Web application framework</span></div>
+        <div class="tech-item"><b>SQLite</b><span>Scan record database</span></div>
+        <div class="tech-item"><b>HTML &amp; CSS</b><span>Frontend interface</span></div>
+        <div class="tech-item"><b>Requests</b><span>HTTP communication</span></div>
+        <div class="tech-item"><b>ReportLab</b><span>PDF report generation</span></div>
+    </div>
+</section>
+
+<section class="panel">
+    <h3>Assessment Scope and Limitations</h3>
+    <p>
+        SecureScan reviews only the returned HTML page and selected HTTP
+        response headers. It does not crawl the website or perform
+        exploitation. SQL error and XSS assessments are passive only.
+        Findings are observations and require manual validation.
+    </p>
+</section>
+
+<section class="panel project-credit">
+    <h3>Project Information</h3>
+    <p><b>Project Name:</b> SecureScan</p>
+    <p><b>Student:</b> Harshit</p>
+    <p><b>Programme:</b> B.Sc Cyber Security</p>
+    <p><b>University:</b> K.R. Mangalam University</p>
+</section>
+{% endblock %}
