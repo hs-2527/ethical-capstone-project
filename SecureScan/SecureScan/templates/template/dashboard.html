@@ -1,0 +1,88 @@
+
+{% extends "base.html" %}
+{% block title %}Dashboard · SecureScan{% endblock %}
+{% block heading %}Dashboard{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div>
+        <span class="eyebrow light">SECURITY OVERVIEW</span>
+        <h2>Understand your website's security posture.</h2>
+        <p>Run a limited, non-destructive assessment on a website you are authorized to test.</p>
+        <a class="btn btn-white" href="{{ url_for('scan') }}">Start a new scan →</a>
+    </div>
+    <div class="hero-symbol">⌁</div>
+</section>
+
+<div class="stats">
+    <article class="stat">
+        <span>Total scans</span>
+        <strong>{{ stats.total }}</strong>
+        <small>Saved assessments</small>
+    </article>
+
+    <article class="stat">
+        <span>High findings</span>
+        <strong class="red">{{ stats.high }}</strong>
+        <small>Require careful review</small>
+    </article>
+
+    <article class="stat">
+        <span>Medium findings</span>
+        <strong class="orange">{{ stats.medium }}</strong>
+        <small>Review recommended</small>
+    </article>
+
+    <article class="stat">
+        <span>Low / Info</span>
+        <strong class="blue">{{ stats.low + stats.info }}</strong>
+        <small>Observations</small>
+    </article>
+</div>
+
+<section class="panel">
+    <div class="panel-head">
+        <div>
+            <h3>Recent scan activity</h3>
+            <p>Your latest saved assessments</p>
+        </div>
+        <a class="link" href="{{ url_for('history') }}">View history →</a>
+    </div>
+
+    {% if history %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Target</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Findings</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in history %}
+                <tr>
+                    <td class="target">{{ item.target_url }}</td>
+                    <td>{{ item.scan_date }}</td>
+                    <td><span class="tag green">{{ item.scan_status }}</span></td>
+                    <td>{{ item.total_findings }}</td>
+                    <td>
+                        <a class="link" href="{{ url_for('results',scan_id=item.id) }}">View</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty">
+        <div class="empty-icon">⌕</div>
+        <h3>No scans yet</h3>
+        <p>Your completed assessments will appear here.</p>
+        <a class="btn" href="{{ url_for('scan') }}">Run first scan</a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}
