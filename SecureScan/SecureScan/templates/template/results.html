@@ -1,0 +1,97 @@
+
+{% extends "base.html" %}
+{% block title %}Scan Results · SecureScan{% endblock %}
+
+{% block content %}
+
+{% if record.result.is_demo %}
+<div class="notice">
+    <b>OFFLINE DEMO — SIMULATED DATA</b>
+    <p>
+        This is sample training output only. No real website was scanned.
+        Do not present these findings as live vulnerabilities.
+    </p>
+</div>
+{% endif %}
+
+<section class="result-hero">
+    <div>
+        <span class="eyebrow light">ASSESSMENT COMPLETE</span>
+        <h2>{{ record.result.website_title }}</h2>
+        <p>{{ record.target_url }}</p>
+    </div>
+    <a class="btn btn-white" href="{{ url_for('report', scan_id=record.id) }}">
+        ↓ Download PDF
+    </a>
+</section>
+
+<div class="stats">
+    <article class="stat">
+        <span>HTTP status</span>
+        <strong>{{ record.result.http_status }}</strong>
+        <small>Response code</small>
+    </article>
+
+    <article class="stat">
+        <span>Response time</span>
+        <strong>{{ record.result.response_time }}s</strong>
+        <small>Measured request time</small>
+    </article>
+
+    <article class="stat">
+        <span>Protocol</span>
+        <strong>{{ record.result.protocol }}</strong>
+        <small>Final response</small>
+    </article>
+
+    <article class="stat">
+        <span>Total findings</span>
+        <strong>{{ record.total_findings }}</strong>
+        <small>Observations recorded</small>
+    </article>
+</div>
+
+<section class="panel">
+    <div class="panel-head">
+        <div>
+            <h3>Findings</h3>
+            <p>Review each observation and recommendation</p>
+        </div>
+        <span class="tag green">Completed</span>
+    </div>
+
+    {% for f in record.findings %}
+    <article class="finding">
+        <div class="finding-top">
+            <div>
+                <span class="module">{{ f.module }}</span>
+                <h3>{{ f.title }}</h3>
+            </div>
+            <span class="risk {{ f.risk|lower|replace(' ', '-') }}">
+                {{ f.risk }}
+            </span>
+        </div>
+
+        <p>{{ f.description }}</p>
+
+        <div class="evidence">
+            <b>Evidence:</b> {{ f.evidence }}
+        </div>
+
+        <div class="recommend">
+            <b>Recommendation:</b> {{ f.recommendation }}
+        </div>
+    </article>
+    {% endfor %}
+</section>
+
+<section class="panel">
+    <h3>Assessment limitations</h3>
+    <ul class="limits">
+        {% for note in record.result.limitations %}
+        <li>{{ note }}</li>
+        {% endfor %}
+    </ul>
+</section>
+
+{% endblock %}
